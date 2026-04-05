@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pepeiland - Tu tienda favorita</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <div class="container">
+      <div class="header-content">
+        <a href="#" class="logo">Pepeiland</a>
+        <nav class="nav">
+          <a href="#" onclick="showPage('home')">Inicio</a>
+          <a href="#" onclick="showPage('products')">Productos</a>
+          <a href="#" onclick="showPage('contact')">Contacto</a>
+        </nav>
+        <div class="hamburger" id="hamburger" role="button" tabindex="0" aria-label="Menú móvil">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Overlay -->
+  <div id="overlay"></div>
+
+  <!-- Mobile Panel -->
+  <div id="mobilePanel">
+    <button id="closeBtn" aria-label="Cerrar menú">×</button>
+    <ul class="mobile-nav">
+      <li><a href="#" onclick="showPage('home')" class="active">Inicio</a></li>
+      <li><a href="#" onclick="showPage('products')">Productos</a></li>
+      <li><a href="#" onclick="showPage('contact')">Contacto</a></li>
+    </ul>
+  </div>
+
+  <!-- Hero Section -->
+  <section id="home" class="hero page active">
+    <div class="container">
+      <h1>¡Bienvenido a Pepeiland!</h1>
+      <p>Descubre nuestros mejores productos con la mejor calidad y precios increíbles. Tu satisfacción es nuestra prioridad.</p>
+    </div>
+  </section>
+
+  <!-- Products Page -->
+  <section id="products" class="page">
+    <div class="container">
+      <div class="pages-container">
+        <h2 style="text-align: center; font-size: 2.5rem; margin-bottom: 1rem; color: #333;">Nuestros Productos</h2>
+        <p style="text-align: center; font-size: 1.2rem; color: #666; margin-bottom: 3rem;">Selecciona el producto que más te guste</p>
+        
+        <div class="products-grid">
+          <div class="feature-card">
+            <div class="feature-icon">
+              <i class="fas fa-laptop"></i>
+            </div>
+            <h3>Laptop Premium</h3>
+            <p>Potente laptop con procesador i7, 16GB RAM y SSD de 1TB. Perfecta para trabajo y gaming.</p>
+            <a href="#" class="cta-button">
+              <i class="fas fa-shopping-cart"></i> Comprar por $1299
+            </a>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon">
+              <i class="fas fa-mobile-alt"></i>
+            </div>
+            <h3>Smartphone Pro</h3>
+            <p>Último modelo con cámara triple 108MP, 8GB RAM y batería de larga duración.</p>
+            <a href="#" class="cta-button">
+              <i class="fas fa-shopping-cart"></i> Comprar por $899
+            </a>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon">
+              <i class="fas fa-headphones"></i>
+            </div>
+            <h3>Auriculares Wireless</h3>
+            <p>Auriculares con cancelación de ruido, 30 horas de batería y sonido cristalino.</p>
+            <a href="#" class="cta-button">
+              <i class="fas fa-shopping-cart"></i> Comprar por $199
+            </a>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon">
+              <i class="fas fa-gamepad"></i>
+            </div>
+            <h3>Consola Gaming</h3>
+            <p>Consola next-gen con 2TB SSD, 4K HDR y control inalámbrico incluido.</p>
+            <a href="#" class="cta-button">
+              <i class="fas fa-shopping-cart"></i> Comprar por $499
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Page -->
+  <section id="contact" class="page">
+    <div class="container">
+      <div class="pages-container">
+        <h2 style="text-align: center; font-size: 2.5rem; margin-bottom: 1rem; color: #333;">Contáctanos</h2>
+        <p style="text-align: center; font-size: 1.2rem; color: #666; margin-bottom: 3rem;">¿Tienes alguna duda? ¡Escríbenos!</p>
+        
+        <form class="contact-form">
+          <div class="form-group">
+            <label for="name">Nombre</label>
+            <input type="text" id="name" name="name" required>
+          </div>
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" required>
+          </div>
+          <div class="form-group">
+            <label for="message">Mensaje</label>
+            <textarea id="message" name="message" rows="5" required></textarea>
+          </div>
+          <button type="submit" class="cta-button" style="max-width: 300px; margin: 0 auto; display: block;">
+            <i class="fas fa-paper-plane"></i> Enviar mensaje
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <p>© 2024 Pepeiland - Todos los derechos reservados</p>
+      <div class="social-links">
+        <a href="https://facebook.com" target="_blank" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+        <a href="https://instagram.com" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="https://twitter.com" target="_blank" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+        <a href="https://tiktok.com" target="_blank" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const hamburger = document.getElementById("hamburger");
+      const panel = document.getElementById("mobilePanel");
+      const overlay = document.getElementById("overlay");
+      const closeBtn = document.getElementById("closeBtn");
+
+      function toggleMobileMenu() {
+        panel.classList.toggle("active");
+        overlay.classList.toggle("active");
+        hamburger.classList.toggle("active");
+      }
+
+      function closeMobileMenu() {
+        panel.classList.remove("active");
+        overlay.classList.remove("active");
+        hamburger.classList.remove("active");
+      }
+
+      hamburger.addEventListener("click", toggleMobileMenu);
+      hamburger.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          toggleMobileMenu();
+        }
+      });
+      overlay.addEventListener("click", closeMobileMenu);
+      closeBtn.addEventListener("click", closeMobileMenu);
+
+      // Función para mostrar una página y ocultar otras
+      window.showPage = function (pageId) {
+        document.querySelectorAll(".page").forEach((page) => {
+          page.classList.remove("active");
+        });
+        document.getElementById(pageId)?.classList.add("active");
+        closeMobileMenu();
+        
+        // Actualizar menú móvil activo
+        document.querySelectorAll('.mobile-nav a').forEach(link => {
+          link.classList.remove('active');
+        });
+        document.querySelector(`.mobile-nav a[onclick="showPage('${pageId}')"]`)?.classList.add('active');
+      };
+    });
+  </script>
+</body>
+</html>
